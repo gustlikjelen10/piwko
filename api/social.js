@@ -40,7 +40,7 @@ export default async function handler(req, res) {
         for (const x of d.beers || []) {
           for (const k of drinksOf(x)) {
             if (!k.d) continue;
-            rows.push({ uid: u.id, name: u.name, av: u.av, nm: x.nm, br: x.br || '', st: x.st || '', rt: x.rt || 0, d: k.d, ph: x.ph || '', bid: x.id });
+            rows.push({ uid: u.id, name: u.name, av: u.av, nm: x.nm, br: x.br || '', st: x.st || '', rt: x.rt || 0, d: k.d, ph: x.ph || '', nt: String(x.nt || '').slice(0, 300), bid: x.id });
           }
         }
       }
